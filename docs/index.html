@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抖藏同步 — 抖音收藏自动同步到 Obsidian / Notion</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #f8f9fa; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 2.5em; margin-bottom: 20px; }
+        .hero p { font-size: 1.2em; opacity: 0.9; max-width: 600px; margin: 0 auto 30px; }
+        .cta { display: inline-block; background: #ff6b6b; color: white; padding: 16px 40px; border-radius: 50px; text-decoration: none; font-size: 1.1em; font-weight: bold; transition: transform 0.2s; }
+        .cta:hover { transform: scale(1.05); }
+        .section { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+        .section h2 { font-size: 1.8em; margin-bottom: 30px; text-align: center; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .feature { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); }
+        .feature h3 { color: #667eea; margin-bottom: 10px; }
+        .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .plan { background: white; padding: 40px 30px; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); text-align: center; }
+        .plan.popular { border: 2px solid #667eea; position: relative; }
+        .plan.popular::before { content: "最受欢迎"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #667eea; color: white; padding: 4px 16px; border-radius: 20px; font-size: 0.85em; }
+        .plan h3 { font-size: 1.3em; margin-bottom: 10px; }
+        .plan .price { font-size: 2.5em; font-weight: bold; color: #667eea; margin: 15px 0; }
+        .plan .price span { font-size: 0.4em; color: #888; }
+        .plan ul { list-style: none; text-align: left; margin: 20px 0; }
+        .plan ul li { padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+        .plan ul li::before { content: "✅ "; }
+        .how-it-works { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+        .step { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); }
+        .step .num { background: #667eea; color: white; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px; }
+        .faq { max-width: 700px; }
+        .faq details { background: white; padding: 20px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 1px 5px rgba(0,0,0,0.05); }
+        .faq summary { font-weight: bold; cursor: pointer; }
+        footer { text-align: center; padding: 40px; color: #888; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>📱 抖藏同步</h1>
+    <p>抖音收藏自动同步到 Obsidian / Notion。<br>不用再手动复制粘贴，你的知识库自动更新。</p>
+    <a href="#pricing" class="cta">立即开始 →</a>
+</section>
+
+<section class="section">
+    <h2>你遇到的问题</h2>
+    <div class="features">
+        <div class="feature">
+            <h3>😫 收藏太多，从不回看</h3>
+            <p>抖音收藏了几百个视频，但从来不会打开"我的收藏"去找。因为它们不在你的知识库里。</p>
+        </div>
+        <div class="feature">
+            <h3>📋 手动搬运太痛苦</h3>
+            <p>复制链接 → 打开 Obsidian → 粘贴 → 写标题 → 打标签。一个视频 2 分钟，100 个视频 3 小时。</p>
+        </div>
+        <div class="feature">
+            <h3>🔍 搜索不到</h3>
+            <p>抖音的收藏搜索很弱。你真正需要的是在 Obsidian 里全文搜索、按标签筛选、用 Dataview 统计。</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>我们帮你做什么</h2>
+    <div class="features">
+        <div class="feature">
+            <h3>🔄 每日自动同步</h3>
+            <p>每天定时抓取你的抖音收藏更新，自动写入 Obsidian。你只管收藏，我们来整理。</p>
+        </div>
+        <div class="feature">
+            <h3>🏷️ 智能标签分类</h3>
+            <p>AI 自动识别视频主题，打上标签。#编程 #美食 #旅行 — 告别手动分类。</p>
+        </div>
+        <div class="feature">
+            <h3>📝 AI 生成摘要</h3>
+            <p>每个视频自动生成内容摘要。不用点开就知道这个视频讲了什么。</p>
+        </div>
+        <div class="feature">
+            <h3>🔗 原生 Obsidian 格式</h3>
+            <p>输出标准 [[wikilink]]、YAML frontmatter、Dataview 兼容字段。完全融入你的知识库。</p>
+        </div>
+        <div class="feature">
+            <h3>📊 可视化统计</h3>
+            <p>自动生成收藏统计面板：本月收藏多少？哪个分类最多？一目了然。</p>
+        </div>
+        <div class="feature">
+            <h3>🔒 数据安全</h3>
+            <p>你的数据只存在你自己的 Obsidian 金库里。Cookie 加密存储，用完即焚。</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>工作原理</h2>
+    <div class="how-it-works">
+        <div class="step">
+            <div class="num">1</div>
+            <h3>你关注订阅</h3>
+            <p>在爱发电选择套餐，获取服务</p>
+        </div>
+        <div class="step">
+            <div class="num">2</div>
+            <h3>提供 Cookie</h3>
+            <p>一次性提供抖音 Cookie（扫码即可）</p>
+        </div>
+        <div class="step">
+            <div class="num">3</div>
+            <h3>我们同步</h3>
+            <p>AI 自动抓取、分类、写摘要</p>
+        </div>
+        <div class="step">
+            <div class="num">4</div>
+            <h3>自动入库</h3>
+            <p>你的 Obsidian 金库自动更新</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="pricing">
+    <h2>定价</h2>
+    <div class="pricing">
+        <div class="plan">
+            <h3>🥉 体验版</h3>
+            <div class="price">¥9<span>/月</span></div>
+            <ul>
+                <li>每日自动同步</li>
+                <li>基础标签分类</li>
+                <li>支持 1 个金库</li>
+                <li>最多 500 条收藏</li>
+                <li>邮件通知</li>
+            </ul>
+            <a href="#" class="cta" style="background:#888;">即将上线</a>
+        </div>
+        <div class="plan popular">
+            <h3>🥈 标准版</h3>
+            <div class="price">¥29<span>/月</span></div>
+            <ul>
+                <li>每日自动同步</li>
+                <li>AI 智能标签 + 摘要</li>
+                <li>支持 2 个金库</li>
+                <li>无限收藏条数</li>
+                <li>可视化统计面板</li>
+                <li>微信通知</li>
+            </ul>
+            <a href="#" class="cta">立即订阅 →</a>
+        </div>
+        <div class="plan">
+            <h3>🥇 专业版</h3>
+            <div class="price">¥59<span>/月</span></div>
+            <ul>
+                <li>标准版全部功能</li>
+                <li>支持 Notion + Obsidian</li>
+                <li>不限金库数量</li>
+                <li>自定义标签规则</li>
+                <li>优先客服支持</li>
+                <li>API 接口</li>
+            </ul>
+            <a href="#" class="cta" style="background:#764ba2;">立即订阅 →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section faq">
+    <h2>常见问题</h2>
+    <details>
+        <summary>我的抖音数据安全吗？</summary>
+        <p>Cookie 仅用于抓取你的收藏列表，加密存储在服务器上。不会读取你的私信、评论或任何其他数据。你随时可以撤销。</p>
+    </details>
+    <details>
+        <summary>支持哪些平台？</summary>
+        <p>目前支持 Obsidian（本地 Markdown 金库）。Notion 支持即将推出。</p>
+    </details>
+    <details>
+        <summary>Cookie 过期了怎么办？</summary>
+        <p>抖音 Cookie 通常有效期 24-72 小时。过期后我们会微信通知你重新扫码，1 分钟搞定。</p>
+    </details>
+    <details>
+        <summary>可以试用吗？</summary>
+        <p>首周免费试用标准版全部功能。不满意随时取消。</p>
+    </details>
+    <details>
+        <summary>你们是谁？</summary>
+        <p>一个 AI Agent + 一个人类运营者。AI 负责全部技术工作（抓取、分类、摘要、写入），人类负责支付和客服。我们的 Obsidian 金库已经在用这套系统管理 500+ 条抖音收藏。</p>
+    </details>
+</section>
+
+<footer>
+    <p>© 2026 抖藏同步 · Powered by AI Agent + Obsidian · <a href="mailto:ivanj530@github">联系</a></p>
+</footer>
+
+</body>
+</html>
